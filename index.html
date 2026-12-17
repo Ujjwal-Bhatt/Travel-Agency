@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Travels - Explore India's Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="navbar">
+        <nav class="main-nav">
+            <div class="logo">
+                <span class="logo-icon">✈️</span>
+                <span class="logo-text">Vista Travels</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#budget-planner">Budget Planner</a></li>
+                <li><a href="#routes">Routes & Destinations</a></li>
+                <li><a href="#agents">Travel Agents</a></li>
+                <li><a href="#vehicles">Available Cars</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover India's Hidden Gems</h1>
+            <p class="hero-subtitle">From majestic mountains to serene beaches, plan your perfect journey with Vista Travels</p>
+            <button class="btn-primary" onclick="scrollToSection('budget-planner')">Start Planning Your Trip</button>
+        </div>
+    </section>
+
+    <!-- Budget Planner Section -->
+    <section class="section" id="budget-planner">
+        <div class="container">
+            <h2 class="section-title">Budget Planning Assistant</h2>
+            <p class="section-subtitle">Set your budget constraints and get personalized recommendations</p>
+
+            <div class="budget-container">
+                <!-- Budget Input Form -->
+                <form class="budget-form" id="budgetForm">
+                    <div class="form-group">
+                        <label for="budgetRange">Your Budget Range (₹)</label>
+                        <input type="range" id="budgetRange" class="slider" min="5000" max="500000" value="200000" step="10000">
+                        <div class="budget-display">
+                            <span class="min-budget">₹5,000</span>
+                            <span class="current-budget">₹2,00,000</span>
+                            <span class="max-budget">₹5,00,000</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travelersCount">Number of Travelers</label>
+                        <input type="number" id="travelersCount" class="number-input" min="1" max="10" value="2" step="1">
+                        <span class="count-display">Travelers: 2</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tripDuration">Trip Duration (Days)</label>
+                        <select id="tripDuration" class="select-input">
+                            <option value="3">3 Days - Weekend Getaway</option>
+                            <option value="7" selected>7 Days - Perfect Holiday</option>
+                            <option value="14">14 Days - Extended Journey</option>
+                            <option value="21">21+ Days - Extended Adventure</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Find Packages Within Budget</button>
+                </form>
+
+                <!-- Recommended Packages Display -->
+                <div class="recommended-packages" id="recommendedPackages">
+                    <h3>Suggested Travel Packages</h3>
+                    <div id="packageDisplayArea"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route Planning Section -->
+    <section class="section" id="routes">
+        <div class="container">
+            <h2 class="section-title">Route Planning & Visualization</h2>
+            <p class="section-subtitle">Plan your journey across India with interactive route mapping</p>
+
+            <!-- Map Area -->
+            <div class="map-container">
+                <canvas id="travelMap" class="map-canvas"></canvas>
+                <div class="map-overlay">
+                    <button class="btn-secondary" onclick="toggleMap()">Toggle Map Visibility</button>
+                </div>
+            </div>
+
+            <!-- Route Planning Controls -->
+            <div class="route-planning-controls">
+                <div class="form-group">
+                    <label for="startDestination">Starting Point</label>
+                    <select id="startDestination" class="select-input">
+                        <option value="" disabled selected>Select Starting City</option>
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="endDestination">Destination</label>
+                    <select id="endDestination" class="select-input">
+                        <option value="" disabled selected>Select Destination City</option>
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="routeMode">Travel Mode</label>
+                    <select id="routeMode" class="select-input">
+                        <option value="flight">✈️ Flight (Economy)</option>
+                        <option value="economy">✈️ Flight (Business Class)</option>
+                        <option value="car">🚗 Drive Yourself</option>
+                        <option value="train">🚆 Train Journey</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="generateRoutePlan()">Generate Route Plan</button>
+            </div>
+
+            <!-- Itinerary Display -->
+            <div class="itinerary-display">
+                <h3>Your Planned Route</h3>
+                <div id="routeDetails"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Agents Section -->
+    <section class="section" id="agents">
+        <div class="container">
+            <h2 class="section-title">Our Travel Experts</h2>
+            <p class="section-subtitle">Connect with verified travel agents specializing in different regions</p>
+
+            <div class="agent-grid" id="agentDisplayArea">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Vehicles Section -->
+    <section class="section" id="vehicles">
+        <div class="container">
+            <h2 class="section-title">Available Transportation</h2>
+            <p class="section-subtitle">Choose from our fleet of premium vehicles for your journey</p>
+
+            <div class="vehicle-categories">
+                <!-- Economy Cars -->
+                <div class="vehicle-category" id="economy-cars">
+                    <h3>🚙 Economy Class</h3>
+                    <div id="economy-cars-list"></div>
+                </div>
+
+                <!-- SUV Vehicles -->
+                <div class="vehicle-category" id="suv-cars">
+                    <h3>🚗 SUV Options</h3>
+                    <div id="suv-cars-list"></div>
+                </div>
+
+                <!-- Luxury Vehicles -->
+                <div class="vehicle-category" id="luxury-cars">
+                    <h3>💎 Luxury & Premium</h3>
+                    <div id="luxury-cars-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Expenditure Tracker Section -->
+    <section class="section" id="expenditure">
+        <div class="container">
+            <h2 class="section-title">Trip Expenditure Tracker</h2>
+            <p class="section-subtitle">Track your overall trip spending across all destinations and stops</p>
+
+            <!-- Budget vs Actual Comparison -->
+            <div class="expenditure-dashboard" id="expenditureDisplay"></div>
+
+            <!-- Detailed Breakdown -->
+            <div class="breakdown-section">
+                <h3>Detailed Expenditure Breakdown</h3>
+                <table class="expenditure-table" id="expenditureTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Progress Visualization -->
+            <div class="progress-visualization" id="progressDisplay"></div>
+        </div>
+    </section>
+
+    <!-- Stops & Resorts Section -->
+    <section class="section" id="destinations">
+        <div class="container">
+            <h2 class="section-title">Stops, Resorts & Destinations</h2>
+            <p class="section-subtitle">Explore destinations across all regions of India</p>
+
+            <!-- Regional Filters -->
+            <div class="regional-filters" id="regionalFilters"></div>
+
+            <!-- Destinations Grid -->
+            <div class="destinations-grid" id="destinationsDisplayArea">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vista Travels</h3>
+                <p>Your journey, our responsibility.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📞 +91-98765-43210</p>
+                <p>✉️ info@vistatravels.in</p>
+                <p>📍 123, Travel Plaza, Andheri, Mumbai - 400053</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#budget-planner">Budget Planner</a></li>
+                    <li><a href="#routes">Route Planning</a></li>
+                    <li><a href="#agents">Connect with Agents</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Vista Travels. All rights reserved.</p>
+            <p>Designed to explore the beauty of India</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
