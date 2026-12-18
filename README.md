@@ -1,7 +1,5 @@
 # Travel-Agency
 makes plan for your next best budget trip.
-# Better travel agency webpage:
-
 ### HTML Changes
 
 - **Rebranding & Navigation (`<header>`, `<title>`, `<footer>`)**
