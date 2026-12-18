@@ -1,5 +1,7 @@
 # Travel-Agency
 makes plan for your next best budget trip.
+# Changes are made in the initial index HTML and CSS files Listed below
+
 ### HTML Changes
 
 - **Rebranding & Navigation (`<header>`, `<title>`, `<footer>`)**
