@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista EcoTrails — Worldwide Mountain Treks & Nature Expeditions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header/Navigation -->
+    <header class="navbar" id="navbar">
+        <nav class="main-nav">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🌲</span>
+                <span class="logo-text">Vista EcoTrails</span>
+                <span class="logo-tag">Earth First</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#budget-planner">Budget Planner</a></li>
+                <li><a href="#routes">Routes &amp; Trails</a></li>
+                <li><a href="#agents">Trek Experts</a></li>
+                <li><a href="#vehicles">Eco Fleet</a></li>
+                <li><a href="#expenditure">Expenditure</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section (Night Stargazing Sky + Green Mountains + Star Trail) -->
+    <section class="hero" id="home">
+        <canvas id="heroParticles" class="hero-particles-canvas"></canvas>
+
+        <!-- Full-Width Green Triangular Alpine Mountains -->
+        <svg class="hero-mountains" viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20,380 L-20,255 L110,125 L235,230 L375,90 L525,215 L675,75 L825,205 L975,88 L1135,210 L1275,95 L1405,215 L1460,130 L1460,380 Z" fill="#0f3b26"></path>
+            <path d="M-20,380 L-20,295 L155,175 L300,275 L465,145 L620,265 L785,135 L955,255 L1115,145 L1265,260 L1385,165 L1460,245 L1460,380 Z" fill="#175235"></path>
+            <path d="M-20,380 L-20,325 L195,225 L360,310 L545,205 L725,305 L905,195 L1085,300 L1250,205 L1460,290 L1460,380 Z" fill="#1f6944"></path>
+        </svg>
+
+        <div class="hero-content">
+            <div class="eco-badge hero-glass-pill">🌿 Sustainable Global Mountain &amp; Forest Expeditions</div>
+            <h1 class="hero-title">Breathe the Wild, Walk the Earth's Hidden Trails</h1>
+            <p class="hero-subtitle">Curated alpine treks, glacial valleys, sacred Himalayan sanctuaries, and green mountain escapes for worldwide explorers</p>
+            <button type="button" class="btn-primary btn-hero btn-magnetic" id="heroStartBtn">
+                <span>Start Planning Your Trip</span>
+                <span class="btn-arrow" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </button>
+            <div class="hero-highlights">
+                <span class="hero-glass-pill">🏔️ 37 Curated Eco-Treks</span>
+                <span class="hero-glass-pill">🧭 Haldwani Basecamp Routing</span>
+                <span class="hero-glass-pill">🌱 Leave-No-Trace Certified</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Planner Section -->
+    <section class="section" id="budget-planner">
+        <div class="container">
+            <h2 class="section-title">Budget Planning Assistant</h2>
+            <p class="section-subtitle">Tailor your expedition budget, group size, and trail days to discover matching mountain &amp; greenery treks</p>
+
+            <div class="budget-container">
+                <!-- Budget Input Form -->
+                <form class="budget-form" id="budgetForm">
+                    <div class="form-group">
+                        <label for="budgetRange">Your Budget Range (₹)</label>
+                        <div class="budget-current-wrap">
+                            <span class="current-budget" id="currentBudgetDisplay">₹2,00,000</span>
+                        </div>
+                        <div class="slider-limit-row">
+                            <span class="min-budget">₹5,000</span>
+                            <input type="range" id="budgetRange" class="slider" min="5000" max="500000" value="200000" step="5000" aria-label="Budget Range">
+                            <span class="max-budget">₹5,00,000</span>
+                        </div>
+                        <p class="slider-hint">Drag slider or scroll mouse wheel over bar to adjust (₹5,000 – ₹5,00,000)</p>
+                    </div>
+
+                    <!-- Origin-Aware Tabular Travelers Selector (1 to 20) -->
+                    <div class="form-group">
+                        <label id="travelersLabel">Number of Travelers</label>
+                        <div class="custom-picker" id="travelersPicker">
+                            <button type="button" class="picker-trigger" id="travelersTrigger" aria-expanded="false" aria-haspopup="grid">
+                                <span id="travelersValueText">2 Travelers</span>
+                                <span class="dual-arrows" id="travelersArrows" title="Select 1 to 20 travelers">
+                                    <span class="arrow-btn" data-arrow="up">▲</span>
+                                    <span class="arrow-btn" data-arrow="down">▼</span>
+                                </span>
+                            </button>
+                            <div class="origin-table-menu" id="travelersMenu" role="dialog" aria-label="Select travelers 1 to 20">
+                                <div class="table-menu-title">Select Travelers (1 – 20)</div>
+                                <table class="tabular-grid" id="travelersTable"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Origin-Aware Tabular Trip Duration Selector -->
+                    <div class="form-group">
+                        <label id="durationLabel">Trip Duration (Days)</label>
+                        <div class="custom-picker" id="durationPicker">
+                            <button type="button" class="picker-trigger" id="durationTrigger" aria-expanded="false" aria-haspopup="grid">
+                                <span id="durationValueText">7 Days — Alpine Trail</span>
+                                <span class="dual-arrows" title="Select trip duration">
+                                    <span class="arrow-btn">▲</span>
+                                    <span class="arrow-btn">▼</span>
+                                </span>
+                            </button>
+                            <div class="origin-table-menu" id="durationMenu" role="dialog" aria-label="Select trip duration">
+                                <div class="table-menu-title">Select Duration</div>
+                                <table class="duration-table" id="durationTable"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-magnetic" id="findPackagesBtn">
+                        <span>Find Packages Within Budget</span>
+                        <span class="btn-arrow" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Recommended Packages Display (Empty until clicked) -->
+                <div class="recommended-packages" id="recommendedPackages">
+                    <h3>
+                        <span>Suggested Travel Packages</span>
+                        <span id="packageCountBadge" style="font-size:0.78rem;font-weight:600;color:var(--text-muted);"></span>
+                    </h3>
+                    <div id="packageDisplayArea"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route Planning Section (Subheading intentionally removed) -->
+    <section class="section" id="routes">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom:2rem;">Route Planning &amp; Visualization</h2>
+
+            <!-- Map Area -->
+            <div class="map-container" id="mapContainer">
+                <canvas id="travelMap" class="map-canvas"></canvas>
+                <div class="map-overlay">
+                    <button type="button" class="btn-secondary" id="toggleMapBtn">Toggle Map Visibility</button>
+                </div>
+            </div>
+
+            <!-- Route Planning Controls -->
+            <div class="route-planning-controls">
+                <div class="form-group">
+                    <label for="startDestination">Starting Point</label>
+                    <select id="startDestination" class="select-input">
+                        <option value="Haldwani" selected>Haldwani, Uttarakhand</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="endDestination">Destination</label>
+                    <select id="endDestination" class="select-input">
+                        <option value="" disabled selected>Select Trek Destination</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="routeMode">Travel Mode</label>
+                    <select id="routeMode" class="select-input">
+                        <option value="car">🚙 Drive / Expedition SUV</option>
+                        <option value="train">🚆 Train + Mountain Cab</option>
+                        <option value="flight">✈️ Flight (Economy) + Transfer</option>
+                        <option value="economy">✨ Flight (Business) + Private 4x4</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-primary btn-magnetic" id="generateRouteBtn">
+                    <span>Generate Route Plan</span>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Itinerary / Mercury Route Bar Display -->
+            <div class="itinerary-display">
+                <h3>Your Planned Route</h3>
+                <div id="routeDetails">
+                    <p class="mercury-placeholder">Select a trek destination and click <strong>Generate Route Plan</strong> to animate your route from Haldwani.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Agents Section -->
+    <section class="section" id="agents">
+        <div class="container">
+            <h2 class="section-title">Our Eco-Trek Experts</h2>
+            <p class="section-subtitle">Connect with certified mountain guides and sustainable travel specialists across the Himalayas and Alps</p>
+
+            <div class="agent-grid" id="agentDisplayArea"></div>
+        </div>
+    </section>
+
+    <!-- Available Vehicles Section -->
+    <section class="section" id="vehicles">
+        <div class="container">
+            <h2 class="section-title">Available Eco-Expedition Fleet</h2>
+            <p class="section-subtitle">Low-emission mountain cruisers, 4x4 ridge climbers, and alpine transfers from Haldwani</p>
+
+            <div class="vehicle-categories">
+                <div class="vehicle-category" id="economy-cars">
+                    <h3>🌿 Economy Trail Transfers</h3>
+                    <div id="economy-cars-list"></div>
+                </div>
+
+                <div class="vehicle-category" id="suv-cars">
+                    <h3>🏔️ 4x4 Mountain SUVs</h3>
+                    <div id="suv-cars-list"></div>
+                </div>
+
+                <div class="vehicle-category" id="luxury-cars">
+                    <h3>✨ Alpine Luxury &amp; Heli</h3>
+                    <div id="luxury-cars-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Expenditure Tracker Section -->
+    <section class="section" id="expenditure">
+        <div class="container">
+            <h2 class="section-title">Trip Expenditure Tracker</h2>
+            <p class="section-subtitle">Researched leg-by-leg travel costs from Haldwani across every waypoint to your selected trek</p>
+
+            <!-- Budget vs Actual Comparison -->
+            <div class="expenditure-dashboard" id="expenditureDisplay"></div>
+
+            <!-- Detailed Breakdown with Mercury Cost Bar -->
+            <div class="breakdown-section">
+                <h3>Detailed Expenditure Breakdown</h3>
+                <p class="breakdown-route-subtitle" id="expenditureBarSubtitle">Cost progression across key stops from Haldwani</p>
+                <div class="expenditure-mercury-wrap" id="expenditureMercuryWrap"></div>
+
+                <table class="expenditure-table" id="expenditureTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Progress Visualization -->
+            <div class="progress-visualization" id="progressDisplay"></div>
+        </div>
+    </section>
+
+    <!-- Footer (Stops, Resorts & Destinations section completely removed) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌲 Vista EcoTrails</h3>
+                <p>Connecting global travelers to pristine mountain passes, glacial lakes, and forest sanctuaries with responsible planning.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Basecamp Desk</h4>
+                <p>📞 +91-98765-43210</p>
+                <p>✉️ trails@vistaecotravels.in</p>
+                <p>📍 Kathgodam–Haldwani Eco Hub, Uttarakhand 263139</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#budget-planner">Budget Planner</a></li>
+                    <li><a href="#routes">Route Visualization</a></li>
+                    <li><a href="#agents">Eco-Trek Experts</a></li>
+                    <li><a href="#expenditure">Expenditure Tracker</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Vista EcoTrails. All rights reserved. Designed for sustainable exploration.</p>
+        </div>
+    </footer>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // ============================================================
+        // 1. RESEARCHED DATASET — ALL 37 DESTINATIONS FROM HALDWANI
+        // ============================================================
+        const DESTINATIONS = [
+            {
+                id: 'kashmir',
+                name: 'Kashmir',
+                region: 'Srinagar & Pahalgam, J&K',
+                distanceFromHaldwani: 1180,
+                trekKm: 24,
+                idealDays: 7,
+                basePerPerson: 24000,
+                biome: 'valley',
+                photo: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.50, y: 0.85 },
+                    { name: 'Delhi', kmFromPrev: 280, costPerPerson: 1800, x: 0.42, y: 0.68 },
+                    { name: 'Jammu', kmFromPrev: 590, costPerPerson: 5200, x: 0.30, y: 0.44 },
+                    { name: 'Srinagar', kmFromPrev: 250, costPerPerson: 9500, x: 0.25, y: 0.24 },
+                    { name: 'Kashmir', kmFromPrev: 60, costPerPerson: 7500, x: 0.20, y: 0.14 }
+                ]
+            },
+            {
+                id: 'switzerland',
+                name: 'Switzerland',
+                region: 'Interlaken & Swiss Alps',
+                distanceFromHaldwani: 6950,
+                trekKm: 32,
+                idealDays: 10,
+                basePerPerson: 145000,
+                biome: 'alps',
+                photo: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.82 },
+                    { name: 'New Delhi (DEL)', kmFromPrev: 285, costPerPerson: 2500, x: 0.70, y: 0.72 },
+                    { name: 'Zurich (ZRH)', kmFromPrev: 6530, costPerPerson: 62000, x: 0.36, y: 0.36 },
+                    { name: 'Lucerne', kmFromPrev: 55, costPerPerson: 34000, x: 0.24, y: 0.26 },
+                    { name: 'Switzerland Alps', kmFromPrev: 80, costPerPerson: 46500, x: 0.14, y: 0.16 }
+                ]
+            },
+            {
+                id: 'pindari-glacier',
+                name: 'Pindari Glacier',
+                region: 'Bageshwar, Uttarakhand',
+                distanceFromHaldwani: 215,
+                trekKm: 48,
+                idealDays: 7,
+                basePerPerson: 10500,
+                biome: 'glacier',
+                photo: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.22, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 1600, x: 0.36, y: 0.64 },
+                    { name: 'Bageshwar', kmFromPrev: 74, costPerPerson: 2200, x: 0.54, y: 0.44 },
+                    { name: 'Loharkhet', kmFromPrev: 55, costPerPerson: 2500, x: 0.70, y: 0.28 },
+                    { name: 'Pindari Glacier', kmFromPrev: 48, costPerPerson: 4200, x: 0.84, y: 0.15 }
+                ]
+            },
+            {
+                id: 'tungnath-chandrashila',
+                name: 'Tungnath-Chandrashila',
+                region: 'Chopta, Rudraprayag, Uttarakhand',
+                distanceFromHaldwani: 310,
+                trekKm: 8,
+                idealDays: 3,
+                basePerPerson: 4800,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Ranikhet', kmFromPrev: 75, costPerPerson: 950, x: 0.64, y: 0.66 },
+                    { name: 'Karnaprayag', kmFromPrev: 145, costPerPerson: 1350, x: 0.45, y: 0.45 },
+                    { name: 'Chopta', kmFromPrev: 90, costPerPerson: 1400, x: 0.28, y: 0.26 },
+                    { name: 'Tungnath-Chandrashila', kmFromPrev: 8, costPerPerson: 1100, x: 0.18, y: 0.14 }
+                ]
+            },
+            {
+                id: 'yulla-kanda',
+                name: 'Yulla Kanda',
+                region: 'Kinnaur, Himachal Pradesh',
+                distanceFromHaldwani: 615,
+                trekKm: 12,
+                idealDays: 5,
+                basePerPerson: 9200,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Dehradun', kmFromPrev: 275, costPerPerson: 1800, x: 0.62, y: 0.65 },
+                    { name: 'Shimla', kmFromPrev: 215, costPerPerson: 2400, x: 0.42, y: 0.45 },
+                    { name: 'Tapri', kmFromPrev: 125, costPerPerson: 2100, x: 0.26, y: 0.26 },
+                    { name: 'Yulla Kanda', kmFromPrev: 12, costPerPerson: 2900, x: 0.16, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kinnaur-kailash',
+                name: 'Kinnaur Kailash',
+                region: 'Reckong Peo, Himachal Pradesh',
+                distanceFromHaldwani: 635,
+                trekKm: 34,
+                idealDays: 7,
+                basePerPerson: 14500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 2200, x: 0.60, y: 0.64 },
+                    { name: 'Shimla', kmFromPrev: 112, costPerPerson: 2600, x: 0.44, y: 0.46 },
+                    { name: 'Reckong Peo', kmFromPrev: 158, costPerPerson: 3900, x: 0.26, y: 0.26 },
+                    { name: 'Kinnaur Kailash', kmFromPrev: 34, costPerPerson: 5800, x: 0.16, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kalpa',
+                name: 'Kalpa',
+                region: 'Kinnaur Valley, Himachal Pradesh',
+                distanceFromHaldwani: 620,
+                trekKm: 10,
+                idealDays: 5,
+                basePerPerson: 11800,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Dehradun', kmFromPrev: 275, costPerPerson: 1900, x: 0.63, y: 0.66 },
+                    { name: 'Shimla', kmFromPrev: 215, costPerPerson: 2800, x: 0.44, y: 0.48 },
+                    { name: 'Rampur', kmFromPrev: 105, costPerPerson: 2900, x: 0.28, y: 0.30 },
+                    { name: 'Kalpa', kmFromPrev: 25, costPerPerson: 4200, x: 0.18, y: 0.16 }
+                ]
+            },
+            {
+                id: 'kartik-swami',
+                name: 'Kartik Swami',
+                region: 'Rudraprayag, Uttarakhand',
+                distanceFromHaldwani: 280,
+                trekKm: 6,
+                idealDays: 3,
+                basePerPerson: 4200,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Ranikhet', kmFromPrev: 75, costPerPerson: 850, x: 0.62, y: 0.65 },
+                    { name: 'Karnaprayag', kmFromPrev: 145, costPerPerson: 1250, x: 0.42, y: 0.44 },
+                    { name: 'Kanakchauri', kmFromPrev: 60, costPerPerson: 1100, x: 0.25, y: 0.25 },
+                    { name: 'Kartik Swami', kmFromPrev: 6, costPerPerson: 1000, x: 0.17, y: 0.15 }
+                ]
+            },
+            {
+                id: 'annapurna-base-camp',
+                name: 'Annapurna Base Camp',
+                region: 'Kaski, Nepal Himalayas',
+                distanceFromHaldwani: 685,
+                trekKm: 68,
+                idealDays: 10,
+                basePerPerson: 31500,
+                biome: 'glacier',
+                photo: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.16, y: 0.78 },
+                    { name: 'Banbasa Border', kmFromPrev: 135, costPerPerson: 2400, x: 0.34, y: 0.66 },
+                    { name: 'Pokhara', kmFromPrev: 505, costPerPerson: 9600, x: 0.56, y: 0.42 },
+                    { name: 'Nayapul', kmFromPrev: 45, costPerPerson: 4500, x: 0.72, y: 0.28 },
+                    { name: 'Annapurna Base Camp', kmFromPrev: 68, costPerPerson: 15000, x: 0.85, y: 0.14 }
+                ]
+            },
+            {
+                id: 'triund',
+                name: 'Triund',
+                region: 'Dharamshala, Himachal Pradesh',
+                distanceFromHaldwani: 590,
+                trekKm: 18,
+                idealDays: 3,
+                basePerPerson: 4900,
+                biome: 'forest',
+                photo: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Haridwar', kmFromPrev: 215, costPerPerson: 1100, x: 0.64, y: 0.66 },
+                    { name: 'Chandigarh', kmFromPrev: 185, costPerPerson: 1300, x: 0.46, y: 0.48 },
+                    { name: 'Dharamshala', kmFromPrev: 190, costPerPerson: 1400, x: 0.28, y: 0.26 },
+                    { name: 'Triund', kmFromPrev: 18, costPerPerson: 1100, x: 0.17, y: 0.15 }
+                ]
+            },
+            {
+                id: 'panchachuli',
+                name: 'Panchachuli',
+                region: 'Darma Valley, Pithoragarh',
+                distanceFromHaldwani: 295,
+                trekKm: 40,
+                idealDays: 7,
+                basePerPerson: 14000,
+                biome: 'glacier',
+                photo: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 1800, x: 0.34, y: 0.68 },
+                    { name: 'Pithoragarh', kmFromPrev: 114, costPerPerson: 2600, x: 0.56, y: 0.48 },
+                    { name: 'Dharchula', kmFromPrev: 95, costPerPerson: 3400, x: 0.72, y: 0.30 },
+                    { name: 'Panchachuli Base', kmFromPrev: 40, costPerPerson: 6200, x: 0.85, y: 0.15 }
+                ]
+            },
+            {
+                id: 'kedarnath',
+                name: 'Kedarnath',
+                region: 'Rudraprayag, Uttarakhand',
+                distanceFromHaldwani: 320,
+                trekKm: 36,
+                idealDays: 5,
+                basePerPerson: 9500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Ranikhet', kmFromPrev: 75, costPerPerson: 1400, x: 0.62, y: 0.66 },
+                    { name: 'Rudraprayag', kmFromPrev: 170, costPerPerson: 2400, x: 0.44, y: 0.45 },
+                    { name: 'Sonprayag', kmFromPrev: 75, costPerPerson: 2100, x: 0.27, y: 0.26 },
+                    { name: 'Kedarnath', kmFromPrev: 36, costPerPerson: 3600, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kashi',
+                name: 'Kashi',
+                region: 'Ghats & Eco Heritage, UP',
+                distanceFromHaldwani: 565,
+                trekKm: 8,
+                idealDays: 3,
+                basePerPerson: 6200,
+                biome: 'river',
+                photo: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.22 },
+                    { name: 'Bareilly', kmFromPrev: 105, costPerPerson: 900, x: 0.34, y: 0.38 },
+                    { name: 'Lucknow', kmFromPrev: 250, costPerPerson: 1700, x: 0.56, y: 0.56 },
+                    { name: 'Ayodhya', kmFromPrev: 135, costPerPerson: 1500, x: 0.72, y: 0.68 },
+                    { name: 'Kashi', kmFromPrev: 75, costPerPerson: 2100, x: 0.85, y: 0.82 }
+                ]
+            },
+            {
+                id: 'banaras',
+                name: 'Banaras',
+                region: 'Varanasi & Sarnath Trail, UP',
+                distanceFromHaldwani: 565,
+                trekKm: 10,
+                idealDays: 3,
+                basePerPerson: 6500,
+                biome: 'river',
+                photo: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.22 },
+                    { name: 'Bareilly', kmFromPrev: 105, costPerPerson: 950, x: 0.35, y: 0.38 },
+                    { name: 'Shahjahanpur', kmFromPrev: 82, costPerPerson: 1150, x: 0.50, y: 0.52 },
+                    { name: 'Lucknow', kmFromPrev: 175, costPerPerson: 1800, x: 0.68, y: 0.68 },
+                    { name: 'Banaras', kmFromPrev: 203, costPerPerson: 2600, x: 0.85, y: 0.82 }
+                ]
+            },
+            {
+                id: 'madhyamaheshwar',
+                name: 'Madhyamaheshwar',
+                region: 'Ukhimath, Rudraprayag',
+                distanceFromHaldwani: 295,
+                trekKm: 32,
+                idealDays: 5,
+                basePerPerson: 8600,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Karnaprayag', kmFromPrev: 215, costPerPerson: 1900, x: 0.58, y: 0.62 },
+                    { name: 'Ukhimath', kmFromPrev: 60, costPerPerson: 1600, x: 0.40, y: 0.42 },
+                    { name: 'Ransi', kmFromPrev: 20, costPerPerson: 1400, x: 0.26, y: 0.26 },
+                    { name: 'Madhyamaheshwar', kmFromPrev: 32, costPerPerson: 3700, x: 0.16, y: 0.14 }
+                ]
+            },
+            {
+                id: 'manimahesh',
+                name: 'Manimahesh',
+                region: 'Chamba, Himachal Pradesh',
+                distanceFromHaldwani: 705,
+                trekKm: 26,
+                idealDays: 7,
+                basePerPerson: 12200,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.84, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 2100, x: 0.64, y: 0.66 },
+                    { name: 'Pathankot', kmFromPrev: 235, costPerPerson: 2900, x: 0.46, y: 0.46 },
+                    { name: 'Bharmour', kmFromPrev: 105, costPerPerson: 2800, x: 0.28, y: 0.26 },
+                    { name: 'Manimahesh', kmFromPrev: 26, costPerPerson: 4400, x: 0.16, y: 0.14 }
+                ]
+            },
+            {
+                id: 'shrikhand-kailash',
+                name: 'Shrikhand Kailash',
+                region: 'Kullu, Himachal Pradesh',
+                distanceFromHaldwani: 610,
+                trekKm: 64,
+                idealDays: 7,
+                basePerPerson: 19500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.84, y: 0.84 },
+                    { name: 'Dehradun', kmFromPrev: 275, costPerPerson: 2000, x: 0.66, y: 0.68 },
+                    { name: 'Shimla', kmFromPrev: 215, costPerPerson: 3100, x: 0.50, y: 0.50 },
+                    { name: 'Rampur', kmFromPrev: 75, costPerPerson: 2900, x: 0.35, y: 0.36 },
+                    { name: 'Jaon', kmFromPrev: 45, costPerPerson: 3500, x: 0.24, y: 0.24 },
+                    { name: 'Shrikhand Kailash', kmFromPrev: 64, costPerPerson: 8000, x: 0.14, y: 0.13 }
+                ]
+            },
+            {
+                id: 'rudranath',
+                name: 'Rudranath',
+                region: 'Chamoli, Uttarakhand',
+                distanceFromHaldwani: 285,
+                trekKm: 38,
+                idealDays: 5,
+                basePerPerson: 9800,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 1500, x: 0.60, y: 0.66 },
+                    { name: 'Karnaprayag', kmFromPrev: 130, costPerPerson: 2100, x: 0.44, y: 0.46 },
+                    { name: 'Gopeshwar', kmFromPrev: 69, costPerPerson: 2200, x: 0.28, y: 0.28 },
+                    { name: 'Rudranath', kmFromPrev: 38, costPerPerson: 4000, x: 0.16, y: 0.15 }
+                ]
+            },
+            {
+                id: 'valley-of-flowers',
+                name: 'Valley Of Flowers',
+                region: 'Chamoli, Uttarakhand',
+                distanceFromHaldwani: 535,
+                trekKm: 32,
+                idealDays: 7,
+                basePerPerson: 13500,
+                biome: 'valley',
+                photo: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Rishikesh', kmFromPrev: 255, costPerPerson: 2100, x: 0.54, y: 0.70 },
+                    { name: 'Joshimath', kmFromPrev: 255, costPerPerson: 3400, x: 0.36, y: 0.42 },
+                    { name: 'Govindghat', kmFromPrev: 25, costPerPerson: 2200, x: 0.25, y: 0.26 },
+                    { name: 'Valley Of Flowers', kmFromPrev: 32, costPerPerson: 5800, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'om-parvat',
+                name: 'Om Parvat',
+                region: 'Vyas Valley, Pithoragarh',
+                distanceFromHaldwani: 385,
+                trekKm: 14,
+                idealDays: 7,
+                basePerPerson: 26500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 2200, x: 0.34, y: 0.68 },
+                    { name: 'Pithoragarh', kmFromPrev: 114, costPerPerson: 3800, x: 0.54, y: 0.50 },
+                    { name: 'Dharchula', kmFromPrev: 95, costPerPerson: 7500, x: 0.70, y: 0.32 },
+                    { name: 'Om Parvat', kmFromPrev: 90, costPerPerson: 13000, x: 0.85, y: 0.15 }
+                ]
+            },
+            {
+                id: 'adi-kailash',
+                name: 'Adi Kailash',
+                region: 'Jolingkong, Pithoragarh',
+                distanceFromHaldwani: 380,
+                trekKm: 16,
+                idealDays: 7,
+                basePerPerson: 25500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.84 },
+                    { name: 'Pithoragarh', kmFromPrev: 200, costPerPerson: 4200, x: 0.42, y: 0.62 },
+                    { name: 'Dharchula', kmFromPrev: 95, costPerPerson: 5800, x: 0.60, y: 0.44 },
+                    { name: 'Gunji', kmFromPrev: 68, costPerPerson: 7200, x: 0.75, y: 0.26 },
+                    { name: 'Adi Kailash', kmFromPrev: 17, costPerPerson: 8300, x: 0.86, y: 0.14 }
+                ]
+            },
+            {
+                id: 'beas-kund',
+                name: 'Beas Kund',
+                region: 'Solang Valley, Manali',
+                distanceFromHaldwani: 545,
+                trekKm: 16,
+                idealDays: 5,
+                basePerPerson: 8200,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Haridwar', kmFromPrev: 215, costPerPerson: 1300, x: 0.64, y: 0.66 },
+                    { name: 'Chandigarh', kmFromPrev: 185, costPerPerson: 1800, x: 0.48, y: 0.48 },
+                    { name: 'Manali', kmFromPrev: 145, costPerPerson: 2400, x: 0.29, y: 0.28 },
+                    { name: 'Beas Kund', kmFromPrev: 16, costPerPerson: 2700, x: 0.18, y: 0.15 }
+                ]
+            },
+            {
+                id: 'kareri-lake',
+                name: 'Kareri Lake',
+                region: 'Kangra, Himachal Pradesh',
+                distanceFromHaldwani: 605,
+                trekKm: 26,
+                idealDays: 3,
+                basePerPerson: 4700,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 1500, x: 0.60, y: 0.64 },
+                    { name: 'Una', kmFromPrev: 115, costPerPerson: 900, x: 0.44, y: 0.46 },
+                    { name: 'Dharamshala', kmFromPrev: 125, costPerPerson: 1100, x: 0.28, y: 0.26 },
+                    { name: 'Kareri Lake', kmFromPrev: 26, costPerPerson: 1200, x: 0.17, y: 0.15 }
+                ]
+            },
+            {
+                id: 'khaliya-top',
+                name: 'Khaliya Top',
+                region: 'Munsiyari, Pithoragarh',
+                distanceFromHaldwani: 300,
+                trekKm: 14,
+                idealDays: 3,
+                basePerPerson: 4500,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.18, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 900, x: 0.35, y: 0.66 },
+                    { name: 'Bageshwar', kmFromPrev: 74, costPerPerson: 950, x: 0.54, y: 0.46 },
+                    { name: 'Munsiyari', kmFromPrev: 140, costPerPerson: 1450, x: 0.72, y: 0.26 },
+                    { name: 'Khaliya Top', kmFromPrev: 14, costPerPerson: 1200, x: 0.84, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kedarkantha',
+                name: 'Kedarkantha',
+                region: 'Sankri, Uttarkashi, Uttarakhand',
+                distanceFromHaldwani: 450,
+                trekKm: 20,
+                idealDays: 5,
+                basePerPerson: 8500,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.84, y: 0.84 },
+                    { name: 'Rishikesh', kmFromPrev: 255, costPerPerson: 1600, x: 0.66, y: 0.70 },
+                    { name: 'Dehradun', kmFromPrev: 45, costPerPerson: 1100, x: 0.50, y: 0.54 },
+                    { name: 'Purola', kmFromPrev: 105, costPerPerson: 1700, x: 0.34, y: 0.36 },
+                    { name: 'Sankri', kmFromPrev: 45, costPerPerson: 1500, x: 0.23, y: 0.24 },
+                    { name: 'Kedarkantha', kmFromPrev: 20, costPerPerson: 2600, x: 0.14, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kuari-pass',
+                name: 'Kuari Pass',
+                region: 'Joshimath, Chamoli',
+                distanceFromHaldwani: 320,
+                trekKm: 33,
+                idealDays: 7,
+                basePerPerson: 9600,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Ranikhet', kmFromPrev: 75, costPerPerson: 1300, x: 0.60, y: 0.66 },
+                    { name: 'Karnaprayag', kmFromPrev: 145, costPerPerson: 2100, x: 0.44, y: 0.46 },
+                    { name: 'Joshimath', kmFromPrev: 100, costPerPerson: 2300, x: 0.27, y: 0.26 },
+                    { name: 'Kuari Pass', kmFromPrev: 33, costPerPerson: 3900, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'dayara-bugyal',
+                name: 'Dayara Bugyal',
+                region: 'Barsu, Uttarkashi, Uttarakhand',
+                distanceFromHaldwani: 385,
+                trekKm: 18,
+                idealDays: 5,
+                basePerPerson: 7800,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.80, y: 0.84 },
+                    { name: 'Haridwar', kmFromPrev: 215, costPerPerson: 1400, x: 0.62, y: 0.68 },
+                    { name: 'Rishikesh', kmFromPrev: 25, costPerPerson: 1100, x: 0.48, y: 0.52 },
+                    { name: 'Uttarkashi', kmFromPrev: 145, costPerPerson: 2100, x: 0.30, y: 0.30 },
+                    { name: 'Dayara Bugyal', kmFromPrev: 18, costPerPerson: 3200, x: 0.18, y: 0.15 }
+                ]
+            },
+            {
+                id: 'bhrigu-lake',
+                name: 'Bhrigu Lake',
+                region: 'Manali, Himachal Pradesh',
+                distanceFromHaldwani: 540,
+                trekKm: 22,
+                idealDays: 5,
+                basePerPerson: 7600,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 1900, x: 0.62, y: 0.64 },
+                    { name: 'Mandi', kmFromPrev: 115, costPerPerson: 1500, x: 0.44, y: 0.46 },
+                    { name: 'Manali', kmFromPrev: 60, costPerPerson: 1600, x: 0.28, y: 0.28 },
+                    { name: 'Bhrigu Lake', kmFromPrev: 22, costPerPerson: 2600, x: 0.17, y: 0.15 }
+                ]
+            },
+            {
+                id: 'har-ki-dun',
+                name: 'Har Ki Dun',
+                region: 'Sankri, Uttarkashi, Uttarakhand',
+                distanceFromHaldwani: 455,
+                trekKm: 48,
+                idealDays: 7,
+                basePerPerson: 11200,
+                biome: 'valley',
+                photo: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Rishikesh', kmFromPrev: 255, costPerPerson: 1800, x: 0.62, y: 0.68 },
+                    { name: 'Mussoorie', kmFromPrev: 75, costPerPerson: 1900, x: 0.45, y: 0.48 },
+                    { name: 'Sankri', kmFromPrev: 125, costPerPerson: 2700, x: 0.28, y: 0.28 },
+                    { name: 'Har Ki Dun', kmFromPrev: 48, costPerPerson: 4800, x: 0.17, y: 0.15 }
+                ]
+            },
+            {
+                id: 'roopkund',
+                name: 'Roopkund',
+                region: 'Lohajung, Chamoli',
+                distanceFromHaldwani: 255,
+                trekKm: 53,
+                idealDays: 7,
+                basePerPerson: 15800,
+                biome: 'glacier',
+                photo: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Bhimtal', kmFromPrev: 24, costPerPerson: 800, x: 0.64, y: 0.70 },
+                    { name: 'Gwaldam', kmFromPrev: 156, costPerPerson: 2900, x: 0.44, y: 0.48 },
+                    { name: 'Lohajung', kmFromPrev: 75, costPerPerson: 3400, x: 0.28, y: 0.28 },
+                    { name: 'Roopkund', kmFromPrev: 53, costPerPerson: 8700, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'hampta-pass',
+                name: 'Hampta Pass',
+                region: 'Manali to Chatru, HP',
+                distanceFromHaldwani: 540,
+                trekKm: 35,
+                idealDays: 5,
+                basePerPerson: 9400,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 2000, x: 0.62, y: 0.64 },
+                    { name: 'Kullu', kmFromPrev: 135, costPerPerson: 2100, x: 0.44, y: 0.46 },
+                    { name: 'Manali', kmFromPrev: 40, costPerPerson: 1800, x: 0.28, y: 0.28 },
+                    { name: 'Hampta Pass', kmFromPrev: 35, costPerPerson: 3500, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kheerganga',
+                name: 'Kheerganga',
+                region: 'Parvati Valley, Kullu, HP',
+                distanceFromHaldwani: 525,
+                trekKm: 24,
+                idealDays: 3,
+                basePerPerson: 4600,
+                biome: 'forest',
+                photo: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Chandigarh', kmFromPrev: 365, costPerPerson: 1400, x: 0.62, y: 0.64 },
+                    { name: 'Bhuntar', kmFromPrev: 125, costPerPerson: 1100, x: 0.44, y: 0.46 },
+                    { name: 'Kasol', kmFromPrev: 35, costPerPerson: 950, x: 0.28, y: 0.28 },
+                    { name: 'Kheerganga', kmFromPrev: 24, costPerPerson: 1150, x: 0.18, y: 0.15 }
+                ]
+            },
+            {
+                id: 'pangarchulla',
+                name: 'Pangarchulla',
+                region: 'Dhak, Chamoli, Uttarakhand',
+                distanceFromHaldwani: 325,
+                trekKm: 32,
+                idealDays: 7,
+                basePerPerson: 11500,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Almora', kmFromPrev: 86, costPerPerson: 1600, x: 0.60, y: 0.66 },
+                    { name: 'Karnaprayag', kmFromPrev: 130, costPerPerson: 2400, x: 0.44, y: 0.46 },
+                    { name: 'Joshimath', kmFromPrev: 109, costPerPerson: 2800, x: 0.27, y: 0.26 },
+                    { name: 'Pangarchulla', kmFromPrev: 32, costPerPerson: 4700, x: 0.17, y: 0.14 }
+                ]
+            },
+            {
+                id: 'kashmir-great-lakes',
+                name: 'Kashmir Great Lakes',
+                region: 'Sonamarg, Jammu & Kashmir',
+                distanceFromHaldwani: 1240,
+                trekKm: 72,
+                idealDays: 7,
+                basePerPerson: 22500,
+                biome: 'lake',
+                photo: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Delhi', kmFromPrev: 280, costPerPerson: 1900, x: 0.64, y: 0.70 },
+                    { name: 'Jammu', kmFromPrev: 590, costPerPerson: 3800, x: 0.48, y: 0.50 },
+                    { name: 'Srinagar', kmFromPrev: 250, costPerPerson: 4200, x: 0.34, y: 0.34 },
+                    { name: 'Sonamarg', kmFromPrev: 80, costPerPerson: 3100, x: 0.23, y: 0.22 },
+                    { name: 'Kashmir Great Lakes', kmFromPrev: 72, costPerPerson: 9500, x: 0.14, y: 0.13 }
+                ]
+            },
+            {
+                id: 'rupin-pass',
+                name: 'Rupin Pass',
+                region: 'Dhaula to Sangla, HP/UK',
+                distanceFromHaldwani: 465,
+                trekKm: 52,
+                idealDays: 7,
+                basePerPerson: 16800,
+                biome: 'peak',
+                photo: 'https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.82, y: 0.84 },
+                    { name: 'Dehradun', kmFromPrev: 275, costPerPerson: 2100, x: 0.62, y: 0.66 },
+                    { name: 'Mori', kmFromPrev: 155, costPerPerson: 3200, x: 0.44, y: 0.46 },
+                    { name: 'Dhaula', kmFromPrev: 35, costPerPerson: 2900, x: 0.28, y: 0.28 },
+                    { name: 'Rupin Pass', kmFromPrev: 52, costPerPerson: 8600, x: 0.16, y: 0.14 }
+                ]
+            },
+            {
+                id: 'ali-bedni-bugyal',
+                name: 'Ali Bedni Bugyal',
+                region: 'Wan, Chamoli, Uttarakhand',
+                distanceFromHaldwani: 265,
+                trekKm: 28,
+                idealDays: 5,
+                basePerPerson: 8800,
+                biome: 'meadow',
+                photo: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.78, y: 0.84 },
+                    { name: 'Ranikhet', kmFromPrev: 75, costPerPerson: 1200, x: 0.60, y: 0.66 },
+                    { name: 'Gwaldam', kmFromPrev: 110, costPerPerson: 2000, x: 0.44, y: 0.46 },
+                    { name: 'Lohajung', kmFromPrev: 80, costPerPerson: 2200, x: 0.27, y: 0.27 },
+                    { name: 'Ali Bedni Bugyal', kmFromPrev: 28, costPerPerson: 3400, x: 0.16, y: 0.15 }
+                ]
+            },
+            {
+                id: 'amarnath',
+                name: 'Amarnath',
+                region: 'Pahalgam / Baltal, J&K',
+                distanceFromHaldwani: 1360,
+                trekKm: 32,
+                idealDays: 7,
+                basePerPerson: 18500,
+                biome: 'sacred',
+                photo: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=360&q=80',
+                stops: [
+                    { name: 'Haldwani', kmFromPrev: 0, costPerPerson: 0, x: 0.80, y: 0.84 },
+                    { name: 'Delhi', kmFromPrev: 280, costPerPerson: 2100, x: 0.62, y: 0.66 },
+                    { name: 'Jammu', kmFromPrev: 590, costPerPerson: 4600, x: 0.44, y: 0.46 },
+                    { name: 'Pahalgam', kmFromPrev: 490, costPerPerson: 5200, x: 0.28, y: 0.26 },
+                    { name: 'Amarnath', kmFromPrev: 32, costPerPerson: 6600, x: 0.17, y: 0.14 }
+                ]
+            }
+        ];
+
+        // Deterministic bespoke SVG scenic fallback for guaranteed visual clarity offline or online
+        function makeScenicFallbackSvg(name, biome) {
+            const palettes = {
+                glacier: ['#0f291e', '#2d6a4f', '#90e0ef', '#e0fbfc'],
+                lake: ['#123023', '#2d6a4f', '#38bdf8', '#d8f3dc'],
+                meadow: ['#1b4332', '#40916c', '#74c69d', '#edf6f9'],
+                forest: ['#0b2218', '#1b4332', '#52b788', '#d8f3dc'],
+                sacred: ['#1b4332', '#3d5a80', '#e0fbfc', '#fefae0'],
+                alps: ['#123023', '#2d6a4f', '#60a5fa', '#f0f9ff'],
+                river: ['#1b4332', '#40916c', '#f59e0b', '#fef3c7'],
+                valley: ['#163d2c', '#40916c', '#95d5b2', '#f0fdf4'],
+                peak: ['#0f291e', '#2d6a4f', '#74c69d', '#ecfdf5']
+            };
+            const [c1, c2, c3, c4] = palettes[biome] || palettes.peak;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${c3}" />
+                        <stop offset="65%" stop-color="${c4}" />
+                        <stop offset="100%" stop-color="${c2}" />
+                    </linearGradient>
+                </defs>
+                <rect width="180" height="180" fill="url(#g)"/>
+                <circle cx="136" cy="42" r="18" fill="#ffffff" opacity="0.72"/>
+                <path d="M0 140 L48 76 L92 126 L132 62 L180 135 L180 180 L0 180 Z" fill="${c2}"/>
+                <path d="M48 76 L62 94 L50 92 L40 97 Z" fill="#ffffff" opacity="0.88"/>
+                <path d="M132 62 L148 86 L132 82 L119 88 Z" fill="#ffffff" opacity="0.88"/>
+                <path d="M0 152 Q50 130 95 148 T180 142 L180 180 L0 180 Z" fill="${c1}"/>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // ============================================================
+        // 2. APPLICATION STATE
+        // ============================================================
+        const state = {
+            budget: 200000,
+            travelers: 2,
+            duration: 7,
+            selectedDest: DESTINATIONS.find(d => d.id === 'valley-of-flowers'),
+            routeMode: 'car',
+            mapVisible: true,
+            routeAnimTimers: []
+        };
+
+        const DURATION_OPTIONS = [
+            { value: 3, label: '3 Days', tag: 'Weekend Escape' },
+            { value: 5, label: '5 Days', tag: 'Ridge Circuit' },
+            { value: 7, label: '7 Days', tag: 'Alpine Trail' },
+            { value: 10, label: '10 Days', tag: 'Deep Expedition' },
+            { value: 14, label: '14 Days', tag: 'High Pass Odyssey' },
+            { value: 21, label: '21+ Days', tag: 'Grand Crossing' }
+        ];
+
+        const MODE_MULTIPLIER = {
+            car: 1.0,
+            train: 0.85,
+            flight: 1.35,
+            economy: 1.75
+        };
+
+        const formatINR = (num) => '₹' + Math.round(num).toLocaleString('en-IN');
+
+        // ============================================================
+        // 3. NIGHT STARGAZING SKY + CURSOR STAR TRAIL (PAUSES ON GLASS PILLS)
+        // ============================================================
+        function initHeroParticles() {
+            const hero = document.getElementById('home');
+            const canvas = document.getElementById('heroParticles');
+            if (!hero || !canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = 0, height = 0;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const mouse = { x: -9999, y: -9999, active: false };
+            const particles = [];
+            const AMBIENT_STARS = 95;
+            let frameTick = 0;
+
+            function resize() {
+                const rect = hero.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function spawnStar(x, y, isTrail = false) {
+                const starColors = ['#ffffff', '#e0f2fe', '#bae6fd', '#fef3c7', '#dbeafe'];
+                return {
+                    x: x ?? Math.random() * width,
+                    y: y ?? Math.random() * (height * 0.78),
+                    vx: (Math.random() - 0.5) * (isTrail ? 1.5 : 0.08),
+                    vy: (Math.random() - 0.5) * (isTrail ? 1.5 : 0.06) - (isTrail ? 0.25 : 0),
+                    radius: isTrail ? Math.random() * 3.4 + 1.8 : Math.random() * 1.9 + 0.7,
+                    baseAlpha: isTrail ? 0.95 : Math.random() * 0.55 + 0.3,
+                    alpha: isTrail ? 0.95 : 0.6,
+                    twinklePhase: Math.random() * Math.PI * 2,
+                    twinkleSpeed: 0.03 + Math.random() * 0.04,
+                    decay: isTrail ? 0.022 : 0,
+                    color: starColors[Math.floor(Math.random() * starColors.length)],
+                    isSparkle: isTrail || Math.random() > 0.78,
+                    isTrail
+                };
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < AMBIENT_STARS; i++) {
+                particles.push(spawnStar());
+            }
+
+            // Stop star trail immediately when hovering any of the 4 liquid-glass pills
+            hero.querySelectorAll('.hero-glass-pill').forEach((pill) => {
+                pill.addEventListener('mouseenter', () => {
+                    mouse.active = false;
+                });
+            });
+
+            hero.addEventListener('mousemove', (e) => {
+                if (e.target && e.target.closest('.hero-glass-pill')) {
+                    mouse.active = false;
+                    return;
+                }
+                const rect = hero.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+                mouse.active = true;
+                for (let i = 0; i < 3; i++) {
+                    if (particles.length < 185) {
+                        particles.push(spawnStar(
+                            mouse.x + (Math.random() - 0.5) * 14,
+                            mouse.y + (Math.random() - 0.5) * 14,
+                            true
+                        ));
+                    }
+                }
+            });
+
+            hero.addEventListener('mouseleave', () => {
+                mouse.active = false;
+            });
+
+            function drawFourPointStar(x, y, r) {
+                ctx.beginPath();
+                ctx.moveTo(x, y - r * 2.1);
+                ctx.quadraticCurveTo(x, y, x + r * 2.1, y);
+                ctx.quadraticCurveTo(x, y, x, y + r * 2.1);
+                ctx.quadraticCurveTo(x, y, x - r * 2.1, y);
+                ctx.quadraticCurveTo(x, y, x, y - r * 2.1);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function animate() {
+                frameTick += 1;
+                ctx.clearRect(0, 0, width, height);
+
+                // Subtle starlight halo around cursor when active (not over glass pills)
+                if (mouse.active) {
+                    const grad = ctx.createRadialGradient(mouse.x, mouse.y, 2, mouse.x, mouse.y, 110);
+                    grad.addColorStop(0, 'rgba(186, 230, 253, 0.16)');
+                    grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(mouse.x, mouse.y, 110, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+
+                    if (mouse.active && p.isTrail) {
+                        const dx = mouse.x - p.x;
+                        const dy = mouse.y - p.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 6 && dist < 210) {
+                            const pull = (1 - dist / 210) * 0.12;
+                            p.vx += (dx / dist) * pull;
+                            p.vy += (dy / dist) * pull;
+                        }
+                    }
+
+                    p.vx *= p.isTrail ? 0.95 : 1;
+                    p.vy *= p.isTrail ? 0.95 : 1;
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.isTrail) {
+                        p.alpha -= p.decay;
+                        p.radius *= 0.985;
+                        if (p.alpha <= 0.02) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                    } else {
+                        p.alpha = p.baseAlpha * (0.65 + 0.35 * Math.sin(frameTick * p.twinkleSpeed + p.twinklePhase));
+                        if (p.x < -10) p.x = width + 10;
+                        if (p.x > width + 10) p.x = -10;
+                        if (p.y < -10) p.y = height * 0.78;
+                        if (p.y > height * 0.78) p.y = -10;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = '#bae6fd';
+                    ctx.shadowBlur = p.isTrail ? 12 : 7;
+                    if (p.isSparkle) {
+                        drawFourPointStar(p.x, p.y, p.radius);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ============================================================
+        // 4. MAGNETIC BUTTONS & PERFECT-FIT SECTION TRANSITIONS
+        // ============================================================
+        function initMagneticButtons() {
+            document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const relX = e.clientX - (rect.left + rect.width / 2);
+                    const relY = e.clientY - (rect.top + rect.height / 2);
+                    const moveX = Math.max(-14, Math.min(14, relX * 0.28));
+                    const moveY = Math.max(-10, Math.min(10, relY * 0.28));
+                    btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0px, 0px)';
+                });
+            });
+        }
+
+        function smoothScrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (!el) return;
+            const navHeight = document.getElementById('navbar')?.offsetHeight || 68;
+            const rect = el.getBoundingClientRect();
+            const absoluteTop = window.pageYOffset + rect.top;
+            // Center/fit section neatly below fixed navbar
+            const availableHeight = window.innerHeight - navHeight;
+            let targetY = absoluteTop - navHeight;
+            if (rect.height < availableHeight) {
+                targetY = absoluteTop - navHeight - Math.max(0, (availableHeight - rect.height) / 2);
+            }
+            window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 5. BUDGET SLIDER (₹5,000 - ₹5,00,000 + WHEEL SUPPORT)
+        // ============================================================
+        function initBudgetSlider() {
+            const slider = document.getElementById('budgetRange');
+            const display = document.getElementById('currentBudgetDisplay');
+
+            function updateSliderVisual(val) {
+                const num = Number(val);
+                state.budget = num;
+                display.textContent = formatINR(num);
+                const pct = ((num - 5000) / (500000 - 5000)) * 100;
+                slider.style.background = `linear-gradient(to right, #2d6a4f 0%, #52b788 ${pct}%, #dce8e0 ${pct}%, #dce8e0 100%)`;
+                updateExpenditureSection();
+            }
+
+            slider.addEventListener('input', (e) => updateSliderVisual(e.target.value));
+            slider.addEventListener('change', (e) => updateSliderVisual(e.target.value));
+
+            // Allow scrolling mouse wheel directly on the budget slider to move the amount smoothly
+            slider.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 5000 : -5000;
+                const next = Math.min(500000, Math.max(5000, state.budget + delta));
+                slider.value = next;
+                updateSliderVisual(next);
+            }, { passive: false });
+
+            updateSliderVisual(slider.value);
+        }
+
+        // ============================================================
+        // 6. ORIGIN-AWARE TABULAR MENUS (TRAVELERS 1-20 & DURATION)
+        // ============================================================
+        function positionMenuOriginAware(triggerEl, menuEl) {
+            const rect = triggerEl.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            if (spaceBelow < 220 && rect.top > 240) {
+                menuEl.classList.add('flip-up');
+            } else {
+                menuEl.classList.remove('flip-up');
+            }
+        }
+
+        function initTabularMenus() {
+            const travelersTrigger = document.getElementById('travelersTrigger');
+            const travelersMenu = document.getElementById('travelersMenu');
+            const travelersTable = document.getElementById('travelersTable');
+            const travelersValueText = document.getElementById('travelersValueText');
+
+            const durationTrigger = document.getElementById('durationTrigger');
+            const durationMenu = document.getElementById('durationMenu');
+            const durationTable = document.getElementById('durationTable');
+            const durationValueText = document.getElementById('durationValueText');
+
+            // Build 5x4 compact table for travelers 1 to 20
+            function renderTravelersTable() {
+                travelersTable.innerHTML = '';
+                for (let row = 0; row < 4; row++) {
+                    const tr = document.createElement('tr');
+                    for (let col = 1; col <= 5; col++) {
+                        const num = row * 5 + col;
+                        const td = document.createElement('td');
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'table-cell-btn' + (state.travelers === num ? ' active' : '');
+                        btn.textContent = num;
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            state.travelers = num;
+                            travelersValueText.textContent = `${num} ${num === 1 ? 'Traveler' : 'Travelers'}`;
+                            renderTravelersTable();
+                            closeAllMenus();
+                            updateExpenditureSection();
+                        });
+                        td.appendChild(btn);
+                        tr.appendChild(td);
+                    }
+                    travelersTable.appendChild(tr);
+                }
+            }
+
+            // Build compact tabular menu for Trip Duration
+            function renderDurationTable() {
+                durationTable.innerHTML = '';
+                DURATION_OPTIONS.forEach((opt) => {
+                    const tr = document.createElement('tr');
+                    const td = document.createElement('td');
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'duration-cell-btn' + (state.duration === opt.value ? ' active' : '');
+                    btn.innerHTML = `<span>${opt.label}</span><span>${opt.tag}</span>`;
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        state.duration = opt.value;
+                        durationValueText.textContent = `${opt.label} — ${opt.tag}`;
+                        renderDurationTable();
+                        closeAllMenus();
+                        updateExpenditureSection();
+                    });
+                    td.appendChild(btn);
+                    tr.appendChild(td);
+                    durationTable.appendChild(tr);
+                });
+            }
+
+            function closeAllMenus() {
+                travelersMenu.classList.remove('open');
+                durationMenu.classList.remove('open');
+                travelersTrigger.setAttribute('aria-expanded', 'false');
+                durationTrigger.setAttribute('aria-expanded', 'false');
+            }
+
+            travelersTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = travelersMenu.classList.contains('open');
+                closeAllMenus();
+                if (!isOpen) {
+                    positionMenuOriginAware(travelersTrigger, travelersMenu);
+                    travelersMenu.classList.add('open');
+                    travelersTrigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            durationTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = durationMenu.classList.contains('open');
+                closeAllMenus();
+                if (!isOpen) {
+                    positionMenuOriginAware(durationTrigger, durationMenu);
+                    durationMenu.classList.add('open');
+                    durationTrigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            document.addEventListener('click', closeAllMenus);
+            renderTravelersTable();
+            renderDurationTable();
+        }
+
+        // ============================================================
+        // 7. COST CALCULATION & SUGGESTED PACKAGES (SKELETON + MAX 5 + LIQUID GLASS)
+        // ============================================================
+        function computeTripTotal(dest, travelers = state.travelers, duration = state.duration, mode = state.routeMode) {
+            const durationScale = Math.max(0.75, Math.min(1.5, duration / dest.idealDays));
+            const modeScale = MODE_MULTIPLIER[mode] || 1.0;
+            const perPerson = Math.round(dest.basePerPerson * (0.65 + 0.35 * durationScale) * modeScale);
+            return {
+                perPerson,
+                total: perPerson * travelers
+            };
+        }
+
+        function findMatchingPackages() {
+            const scored = DESTINATIONS.map((dest) => {
+                const est = computeTripTotal(dest, state.travelers, state.duration, 'car');
+                return { dest, ...est };
+            });
+
+            let withinBudget = scored.filter((item) => item.total <= state.budget);
+
+            // Sort descending by price so user sees the highest-value iconic treks that fit their budget
+            if (withinBudget.length > 0) {
+                withinBudget.sort((a, b) => b.total - a.total);
+                return { items: withinBudget.slice(0, 5), exactMatch: true };
+            }
+
+            // Fallback if total group budget is below the most affordable trek
+            scored.sort((a, b) => a.total - b.total);
+            return { items: scored.slice(0, 5), exactMatch: false };
+        }
+
+        function renderSkeletonShimmer(container) {
+            container.innerHTML = Array.from({ length: 5 }).map(() => `
+                <div class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-thumb shimmer"></div>
+                    <div class="skeleton-lines">
+                        <div class="skeleton-line w-70 shimmer"></div>
+                        <div class="skeleton-line w-50 shimmer"></div>
+                        <div class="skeleton-line w-40 shimmer"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSuggestedPackages() {
+            const area = document.getElementById('packageDisplayArea');
+            const badge = document.getElementById('packageCountBadge');
+            badge.textContent = 'Matching trails...';
+            renderSkeletonShimmer(area);
+
+            setTimeout(() => {
+                const { items, exactMatch } = findMatchingPackages();
+                badge.textContent = exactMatch
+                    ? `${items.length} trail${items.length > 1 ? 's' : ''} within ${formatINR(state.budget)}`
+                    : `Lowest cost trails (${formatINR(items[0].total)}+ total)`;
+
+                area.innerHTML = '';
+
+                items.forEach(({ dest, perPerson, total }, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'package-card';
+                    card.style.animationDelay = `${index * 65}ms`;
+
+                    const fallbackUrl = makeScenicFallbackSvg(dest.name, dest.biome);
+
+                    card.innerHTML = `
+                        <div class="package-thumb">
+                            <img src="${dest.photo}" alt="${dest.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}'">
+                        </div>
+                        <div class="package-meta">
+                            <div class="package-title">${dest.name.toUpperCase()}</div>
+                            <div class="package-region">${dest.region}</div>
+                            <div class="package-distance-sub">${dest.distanceFromHaldwani.toLocaleString('en-IN')} km from Haldwani • ${dest.trekKm} km trek</div>
+                        </div>
+                        <div class="package-price-pill" title="Estimated group total: ${formatINR(total)}">${formatINR(perPerson)}/pp</div>
+                    `;
+
+                    card.addEventListener('click', () => {
+                        area.querySelectorAll('.package-card').forEach(c => c.classList.remove('liquid-selected'));
+                        // Force animation reflow for crisp repeat liquid glass pop
+                        void card.offsetWidth;
+                        card.classList.add('liquid-selected');
+
+                        selectDestination(dest);
+
+                        setTimeout(() => {
+                            smoothScrollToSection('routes');
+                        }, 460);
+                    });
+
+                    area.appendChild(card);
+                });
+            }, 680);
+        }
+
+        // ============================================================
+        // 8. DESTINATION SELECTION & HIGH-DPI ECO ROUTE MAP
+        // ============================================================
+        function selectDestination(dest) {
+            state.selectedDest = dest;
+            const endSelect = document.getElementById('endDestination');
+            if (endSelect) {
+                endSelect.value = dest.id;
+            }
+            drawTravelMap(dest);
+            updateExpenditureSection();
+            // Reset planned route prompt until user generates route plan
+            document.getElementById('routeDetails').innerHTML =
+                `<p class="mercury-placeholder">Ready to chart <strong>Haldwani → ${dest.name}</strong> (${dest.distanceFromHaldwani.toLocaleString('en-IN')} km). Click <strong>Generate Route Plan</strong> above.</p>`;
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function drawTravelMap(dest) {
+            const canvas = document.getElementById('travelMap');
+            if (!canvas || !dest) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const width = rect.width || 900;
+            const height = rect.height || 500;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // 1. Eco-topographic background
+            const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+            bgGrad.addColorStop(0, '#e3f1e8');
+            bgGrad.addColorStop(0.5, '#eef7f1');
+            bgGrad.addColorStop(1, '#dceee3');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle lat/long map grid
+            ctx.strokeStyle = 'rgba(45, 106, 79, 0.08)';
+            ctx.lineWidth = 1;
+            for (let gx = 40; gx < width; gx += 65) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, height);
+                ctx.stroke();
+            }
+            for (let gy = 40; gy < height; gy += 65) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(width, gy);
+                ctx.stroke();
+            }
+
+            // Organic topographic elevation contours
+            ctx.strokeStyle = 'rgba(64, 145, 108, 0.14)';
+            ctx.lineWidth = 1.5;
+            for (let c = 0; c < 5; c++) {
+                ctx.beginPath();
+                const cx = width * (0.2 + c * 0.17);
+                const cy = height * (0.35 + (c % 2) * 0.25);
+                ctx.ellipse(cx, cy, 120 + c * 18, 65 + c * 12, 0.28, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Map padding & projected coordinates
+            const padX = 92;
+            const padY = 74;
+            const pts = dest.stops.map((stop) => ({
+                ...stop,
+                px: padX + stop.x * (width - padX * 2),
+                py: padY + stop.y * (height - padY * 2)
+            }));
+
+            // 2. Highlighted Blue Route Line (glow + core line)
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Outer blue halo
+            ctx.strokeStyle = 'rgba(14, 165, 233, 0.28)';
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            pts.forEach((p, idx) => {
+                if (idx === 0) ctx.moveTo(p.px, p.py);
+                else {
+                    const prev = pts[idx - 1];
+                    const midX = (prev.px + p.px) / 2;
+                    const midY = (prev.py + p.py) / 2 - 14;
+                    ctx.quadraticCurveTo(midX, midY, p.px, p.py);
+                }
+            });
+            ctx.stroke();
+
+            // Solid blue route path
+            const lineGrad = ctx.createLinearGradient(pts[0].px, pts[0].py, pts[pts.length - 1].px, pts[pts.length - 1].py);
+            lineGrad.addColorStop(0, '#0284c7');
+            lineGrad.addColorStop(1, '#0ea5e9');
+            ctx.strokeStyle = lineGrad;
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            pts.forEach((p, idx) => {
+                if (idx === 0) ctx.moveTo(p.px, p.py);
+                else {
+                    const prev = pts[idx - 1];
+                    const midX = (prev.px + p.px) / 2;
+                    const midY = (prev.py + p.py) / 2 - 14;
+                    ctx.quadraticCurveTo(midX, midY, p.px, p.py);
+                }
+            });
+            ctx.stroke();
+            ctx.restore();
+
+            // 3. Draw Waypoint City Nodes & Labels
+            pts.forEach((p, idx) => {
+                const isStart = idx === 0;
+                const isEnd = idx === pts.length - 1;
+
+                // Pin dot
+                ctx.beginPath();
+                ctx.arc(p.px, p.py, isEnd ? 10 : isStart ? 9 : 6.5, 0, Math.PI * 2);
+                ctx.fillStyle = isEnd ? '#0ea5e9' : isStart ? '#1b4332' : '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = isEnd || isStart ? 3.5 : 3;
+                ctx.strokeStyle = isEnd ? '#ffffff' : '#0284c7';
+                ctx.stroke();
+
+                // City Name Pill
+                ctx.font = isStart || isEnd ? '600 12.5px Poppins, sans-serif' : '500 11.5px Poppins, sans-serif';
+                const label = isStart ? 'Haldwani (Start)' : p.name;
+                const tw = ctx.measureText(label).width;
+                const boxW = tw + 16;
+                const boxH = 24;
+                const lx = Math.max(12, Math.min(width - boxW - 12, p.px - boxW / 2));
+                const ly = p.py + (isEnd ? 18 : 14);
+
+                ctx.fillStyle = isStart ? '#1b4332' : 'rgba(255, 255, 255, 0.94)';
+                ctx.strokeStyle = isStart ? '#1b4332' : '#cde0d3';
+                ctx.lineWidth = 1;
+                drawRoundedRect(ctx, lx, ly, boxW, boxH, 7);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = isStart ? '#ffffff' : '#14281d';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, lx + 8, ly + boxH / 2);
+            });
+
+            // 4. Destination Kilometre Callout Box with Arrow Pointer pointing to the Trek Pin
+            const endPt = pts[pts.length - 1];
+            const distText = `${dest.distanceFromHaldwani.toLocaleString('en-IN')} km from Haldwani`;
+            ctx.font = '700 12.5px Poppins, sans-serif';
+            const calloutW = ctx.measureText(distText).width + 26;
+            const calloutH = 34;
+
+            // Place box neatly below or above destination with arrow pointing directly at endPt
+            const placeBelow = endPt.py < height * 0.5;
+            const boxX = Math.max(16, Math.min(width - calloutW - 16, endPt.px - calloutW / 2));
+            const boxY = placeBelow ? endPt.py + 52 : endPt.py - calloutH - 22;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 41, 30, 0.22)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 4;
+
+            ctx.fillStyle = '#0f291e';
+            drawRoundedRect(ctx, boxX, boxY, calloutW, calloutH, 10);
+            ctx.fill();
+
+            // Arrow pointer pointing to endPt
+            ctx.beginPath();
+            const tipX = Math.max(boxX + 14, Math.min(boxX + calloutW - 14, endPt.px));
+            if (placeBelow) {
+                ctx.moveTo(tipX - 8, boxY + 1);
+                ctx.lineTo(tipX, boxY - 9);
+                ctx.lineTo(tipX + 8, boxY + 1);
+            } else {
+                ctx.moveTo(tipX - 8, boxY + calloutH - 1);
+                ctx.lineTo(tipX, boxY + calloutH + 9);
+                ctx.lineTo(tipX + 8, boxY + calloutH - 1);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 12.5px Poppins, sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(distText, boxX + 13, boxY + calloutH / 2);
+        }
+
+        // ============================================================
+        // 9. MERCURY BAR ENGINE (ROUTE PLAN + EXPENDITURE BREAKDOWN)
+        // ============================================================
+        function clearRouteTimers() {
+            state.routeAnimTimers.forEach((id) => clearTimeout(id));
+            state.routeAnimTimers = [];
+        }
+
+        function triggerConfettiBurst(anchorEl) {
+            const burst = document.createElement('div');
+            burst.className = 'confetti-burst';
+            const colors = ['#0ea5e9', '#22c55e', '#f59e0b', '#ec4899', '#8b5cf6', '#10b981'];
+            for (let i = 0; i < 22; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.35;
+                const distance = 28 + Math.random() * 44;
+                piece.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                piece.style.setProperty('--ty', `${Math.sin(angle) * distance - 12}px`);
+                piece.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+                piece.style.backgroundColor = colors[i % colors.length];
+                burst.appendChild(piece);
+            }
+            anchorEl.appendChild(burst);
+        }
+
+        function renderMercuryRoutePlan(dest) {
+            clearRouteTimers();
+            const container = document.getElementById('routeDetails');
+            const stops = dest.stops;
+            const totalStops = stops.length;
+
+            // Inset [9%, 91%] ensures Haldwani and final destination never crop on left or right
+            const nodesHtml = stops.map((stop, idx) => {
+                const pct = 9 + (idx / (totalStops - 1)) * 82;
+                const isLast = idx === totalStops - 1;
+                return `
+                    <div class="mercury-node" data-idx="${idx}" style="left: ${pct}%;">
+                        <div class="mercury-dot"></div>
+                        <div class="mercury-city-label">${stop.name}</div>
+                        ${isLast ? `<div class="congrats-bubble">🎉 Congratulations, you've reached your destination!</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const segmentsHtml = stops.slice(1).map((stop, idx) => {
+                const midPct = 9 + ((idx + 0.5) / (totalStops - 1)) * 82;
+                const prevName = stops[idx].name;
+                return `
+                    <div class="mercury-segment-tag" data-seg="${idx + 1}" style="left: ${midPct}%;">
+                        ${prevName} → ${stop.name}<br>${stop.kmFromPrev.toLocaleString('en-IN')} km
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="mercury-timeline-wrap">
+                    <div class="mercury-track-stage">
+                        <div class="mercury-line-bg">
+                            <div class="mercury-line-fill" id="routeMercuryFill"></div>
+                        </div>
+                        <div class="mercury-dots-layer">
+                            ${segmentsHtml}
+                            ${nodesHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const fillEl = document.getElementById('routeMercuryFill');
+            const nodes = container.querySelectorAll('.mercury-node');
+            const segTags = container.querySelectorAll('.mercury-segment-tag');
+
+            // Step-by-step mercury bar progression
+            nodes[0].classList.add('reached');
+
+            for (let i = 1; i < totalStops; i++) {
+                const t = setTimeout(() => {
+                    const pct = (i / (totalStops - 1)) * 100;
+                    fillEl.style.width = `${pct}%`;
+
+                    const reachTimer = setTimeout(() => {
+                        if (segTags[i - 1]) segTags[i - 1].classList.add('visible');
+
+                        if (i === totalStops - 1) {
+                            nodes[i].classList.add('reached', 'final-reached');
+                            triggerConfettiBurst(nodes[i]);
+                            const bubble = nodes[i].querySelector('.congrats-bubble');
+                            if (bubble) bubble.classList.add('show');
+                        } else {
+                            nodes[i].classList.add('reached');
+                        }
+                    }, 430);
+                    state.routeAnimTimers.push(reachTimer);
+                }, (i - 1) * 760 + 180);
+
+                state.routeAnimTimers.push(t);
+            }
+        }
+
+        // ============================================================
+        // 10. EXPENDITURE TRACKER + MERCURY COST BAR
+        // ============================================================
+        function updateExpenditureSection() {
+            const dest = state.selectedDest;
+            if (!dest) return;
+
+            const est = computeTripTotal(dest, state.travelers, state.duration, state.routeMode);
+            const remaining = state.budget - est.total;
+            const utilization = Math.min(100, Math.round((est.total / state.budget) * 100));
+
+            // 1. Summary Dashboard Cards
+            document.getElementById('expenditureDisplay').innerHTML = `
+                <div class="budget-card">
+                    <h3>Your Set Budget</h3>
+                    <div class="amount-display">${formatINR(state.budget)}</div>
+                    <div class="amount-sub">${state.travelers} Traveler${state.travelers > 1 ? 's' : ''} • ${state.duration} Days</div>
+                </div>
+                <div class="budget-card">
+                    <h3>Estimated Total (${dest.name})</h3>
+                    <div class="amount-display">${formatINR(est.total)}</div>
+                    <div class="amount-sub">${formatINR(est.perPerson)} per person</div>
+                </div>
+                <div class="budget-card">
+                    <h3>${remaining >= 0 ? 'Remaining Buffer' : 'Over Budget By'}</h3>
+                    <div class="amount-display" style="color: ${remaining >= 0 ? 'var(--success-color)' : 'var(--danger-color)'}">
+                        ${formatINR(Math.abs(remaining))}
+                    </div>
+                    <div class="amount-sub">${remaining >= 0 ? 'Comfortably within your budget' : 'Adjust mode or budget slider'}</div>
+                </div>
+            `;
+
+            // 2. Expenditure Mercury Bar with Leg Costs Above Each Segment (9%..91% inset prevents cropping)
+            const scaleFactor = est.total / dest.basePerPerson; // scales base leg costs to travelers + duration + mode
+            const stops = dest.stops;
+            const totalStops = stops.length;
+
+            const nodesHtml = stops.map((stop, idx) => {
+                const pct = 9 + (idx / (totalStops - 1)) * 82;
+                return `
+                    <div class="mercury-node reached ${idx === totalStops - 1 ? 'final-reached' : ''}" style="left: ${pct}%;">
+                        <div class="mercury-dot"></div>
+                        <div class="mercury-city-label">${stop.name}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const legCosts = stops.slice(1).map((stop, idx) => {
+                const legAmount = Math.round(stop.costPerPerson * scaleFactor);
+                const midPct = 9 + ((idx + 0.5) / (totalStops - 1)) * 82;
+                return {
+                    prev: stops[idx].name,
+                    next: stop.name,
+                    km: stop.kmFromPrev,
+                    amount: legAmount,
+                    midPct
+                };
+            });
+
+            const segCostHtml = legCosts.map((leg) => `
+                <div class="mercury-segment-tag visible" style="left: ${leg.midPct}%; top: -4px; border-radius: 999px; color: #1b4332; background: #e8f5ed; border-color: #b7e4c7;">
+                    ${formatINR(leg.amount)}
+                </div>
+            `).join('');
+
+            document.getElementById('expenditureBarSubtitle').textContent =
+                `Researched leg-by-leg travel & trek expenditure from Haldwani to ${dest.name} (${state.travelers} traveler${state.travelers > 1 ? 's' : ''})`;
+
+            document.getElementById('expenditureMercuryWrap').innerHTML = `
+                <div class="mercury-timeline-wrap" style="padding: 2.5rem 0.5rem 2.8rem;">
+                    <div class="mercury-track-stage">
+                        <div class="mercury-line-bg">
+                            <div class="mercury-line-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="mercury-dots-layer">
+                            ${segCostHtml}
+                            ${nodesHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 3. Detailed Expenditure Table
+            const table = document.getElementById('expenditureTable');
+            table.querySelector('thead').innerHTML = `
+                <tr>
+                    <th>Route Leg / Segment</th>
+                    <th>Distance</th>
+                    <th>Key Inclusion</th>
+                    <th>Group Cost (${state.travelers}x)</th>
+                </tr>
+            `;
+
+            const inclusions = [
+                'Foothill Transit & Fuel',
+                'Highway / Mountain Transfer & Stay',
+                'Basecamp Eco-Stay & Permits',
+                'Guided Trek, Camps & Meals',
+                'High-Altitude Support & Summit Gear'
+            ];
+
+            let sumLegs = 0;
+            const rowsHtml = legCosts.map((leg, i) => {
+                sumLegs += leg.amount;
+                return `
+                    <tr>
+                        <td><strong>${leg.prev} → ${leg.next}</strong></td>
+                        <td>${leg.km.toLocaleString('en-IN')} km</td>
+                        <td>${inclusions[i] || 'Local Transfers & Trail Logistics'}</td>
+                        <td><strong>${formatINR(leg.amount)}</strong></td>
+                    </tr>
+                `;
+            }).join('') + `
+                <tr class="total-row">
+                    <td colspan="3">Total Estimated Expedition Cost (${dest.name})</td>
+                    <td>${formatINR(sumLegs)}</td>
+                </tr>
+            `;
+            table.querySelector('tbody').innerHTML = rowsHtml;
+
+            // 4. Budget Utilization Progress Bar + Saved % Pointer Box at Bar End
+            const savedPct = remaining >= 0 ? Math.max(0, Math.round((remaining / state.budget) * 100)) : 0;
+            const bubbleShift = utilization < 15 ? -10 : utilization > 85 ? -90 : -50;
+            const savedText = remaining >= 0
+                ? `${savedPct}% of your budget saved`
+                : `0% saved (over budget)`;
+
+            document.getElementById('progressDisplay').innerHTML = `
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: ${utilization}%;"></div>
+                    </div>
+                    <div class="saved-pointer-anchor" style="left: ${utilization}%;">
+                        <span class="saved-pointer-arrow"></span>
+                        <div class="saved-callout-bubble" style="transform: translateX(${bubbleShift}%);">
+                            ${savedText}
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-text">${utilization}% of ${formatINR(state.budget)} budget utilized</div>
+            `;
+        }
+
+        // ============================================================
+        // 11. POPULATE AGENTS, VEHICLES & DESTINATION DROPDOWN
+        // ============================================================
+        function populateStaticData() {
+            // Destination Dropdown
+            const endSelect = document.getElementById('endDestination');
+            DESTINATIONS.forEach((d) => {
+                const opt = document.createElement('option');
+                opt.value = d.id;
+                opt.textContent = `${d.name} (${d.distanceFromHaldwani.toLocaleString('en-IN')} km)`;
+                endSelect.appendChild(opt);
+            });
+            endSelect.value = state.selectedDest.id;
+
+            // Eco-Trek Experts
+            const agents = [
+                { name: 'Aarav Bisht', role: 'Kumaon & Garhwal Lead', avatar: '🧭', specialty: 'Pindari Glacier, Adi Kailash, Valley of Flowers & Roopkund • 12+ yrs NIM certified' },
+                { name: 'Meera Thakur', role: 'Himachal Alpine Specialist', avatar: '🏔️', specialty: 'Hampta Pass, Kinnaur Kailash, Triund & Beas Kund • Eco-camp logistics' },
+                { name: 'Tenzing Sherpa', role: 'High-Altitude & Nepal Lead', avatar: '🥾', specialty: 'Annapurna Base Camp, Kashmir Great Lakes & Swiss Alps expeditions' }
+            ];
+            document.getElementById('agentDisplayArea').innerHTML = agents.map((a) => `
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <span class="agent-badge-role">${a.role}</span>
+                    </div>
+                    <div class="agent-avatar">${a.avatar}</div>
+                    <div class="agent-info">
+                        <div class="agent-name">${a.name}</div>
+                        <div class="agent-specialty">${a.specialty}</div>
+                        <button type="button" class="contact-btn" onclick="alert('Consultation request sent to ${a.name}! Our Haldwani eco-desk will reach out shortly.')">Connect with Guide</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Eco-Expedition Fleet
+            const fleet = {
+                economy: [
+                    { name: 'Swift / Dzire Hybrid', meta: 'Up to 4 travelers • Foothill & highway comfort', price: '₹14 / km ex-Haldwani' },
+                    { name: 'Ertiga Eco CNG', meta: 'Up to 6 travelers • Rishikesh & Almora routes', price: '₹17 / km ex-Haldwani' }
+                ],
+                suv: [
+                    { name: 'Mahindra Scorpio-N 4x4', meta: 'Up to 6 travelers • High-gradient mountain passes', price: '₹24 / km ex-Haldwani' },
+                    { name: 'Toyota Innova Hycross', meta: 'Up to 7 travelers • Long Himalayan valley drives', price: '₹26 / km ex-Haldwani' }
+                ],
+                luxury: [
+                    { name: 'Land Rover Defender / 4x4 Camper', meta: 'Spiti, Kinnaur & Adi Kailash border permits', price: '₹48 / km ex-Haldwani' },
+                    { name: 'Alpine Heli & Swiss Rail Pass', meta: 'Kedarnath, Amarnath & Swiss Alps transfers', price: 'Custom Expedition Quote' }
+                ]
+            };
+
+            const renderFleet = (list) => list.map((v) => `
+                <div class="vehicle-item">
+                    <div class="vehicle-item-name">${v.name}</div>
+                    <div class="vehicle-item-meta">${v.meta}</div>
+                    <div class="vehicle-item-price">${v.price}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('economy-cars-list').innerHTML = renderFleet(fleet.economy);
+            document.getElementById('suv-cars-list').innerHTML = renderFleet(fleet.suv);
+            document.getElementById('luxury-cars-list').innerHTML = renderFleet(fleet.luxury);
+        }
+
+        // ============================================================
+        // 12. EVENT LISTENERS & INITIALIZATION
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeroParticles();
+            initMagneticButtons();
+            initBudgetSlider();
+            initTabularMenus();
+            populateStaticData();
+
+            // Hero CTA -> Perfectly fit Budget Planning Assistant
+            document.getElementById('heroStartBtn').addEventListener('click', () => {
+                smoothScrollToSection('budget-planner');
+            });
+
+            // Budget Form Submit -> Skeleton Shimmer -> 5 Destination Cards
+            document.getElementById('budgetForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                renderSuggestedPackages();
+            });
+
+            // Route Dropdowns & Travel Mode
+            document.getElementById('endDestination').addEventListener('change', (e) => {
+                const found = DESTINATIONS.find((d) => d.id === e.target.value);
+                if (found) selectDestination(found);
+            });
+
+            document.getElementById('routeMode').addEventListener('change', (e) => {
+                state.routeMode = e.target.value;
+                updateExpenditureSection();
+            });
+
+            // Generate Route Plan -> Mercury Bar Animation + Confetti
+            document.getElementById('generateRouteBtn').addEventListener('click', () => {
+                if (state.selectedDest) {
+                    renderMercuryRoutePlan(state.selectedDest);
+                }
+            });
+
+            // Toggle Map Visibility
+            document.getElementById('toggleMapBtn').addEventListener('click', () => {
+                state.mapVisible = !state.mapVisible;
+                document.getElementById('mapContainer').classList.toggle('map-collapsed', !state.mapVisible);
+            });
+
+            // Initial Map & Expenditure render
+            drawTravelMap(state.selectedDest);
+            updateExpenditureSection();
+
+            window.addEventListener('resize', () => {
+                drawTravelMap(state.selectedDest);
+            });
+
+            // Scroll progress bar & active nav link
+            window.addEventListener('scroll', () => {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                document.getElementById('scrollProgress').style.width = `${pct}%`;
+
+                const navLinks = document.querySelectorAll('.nav-links a');
+                let current = 'home';
+                document.querySelectorAll('section[id]').forEach((sec) => {
+                    if (window.scrollY >= sec.offsetTop - 160) {
+                        current = sec.id;
+                    }
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                });
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
